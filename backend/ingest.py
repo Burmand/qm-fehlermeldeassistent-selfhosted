@@ -1,7 +1,7 @@
 # Load the catalogue into pgvector. Runs at container start and skips work that is already done.
 import sys
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 import config
@@ -12,21 +12,21 @@ from models import CatalogueChunk
 
 
 def main(force: bool = False) -> None:
+    chunks = read_chunks()
+
     with Session(engine) as session:
-        # Already embedded with the current model? Then there is nothing to do.
-        existing = session.scalar(
-            select(func.count())
-            .select_from(CatalogueChunk)
-            .where(CatalogueChunk.embed_model == config.EMBED_MODEL)
-        )
-        if existing and not force:
-            print(f"Catalogue already loaded ({existing} chunks, {config.EMBED_MODEL})")
+        # Same passages, embedded with the current model? Then there is nothing to do.
+        # A new PDF, a change in catalogue.py or another embedding model all load it again.
+        stored = session.scalars(
+            select(CatalogueChunk.text).where(CatalogueChunk.embed_model == config.EMBED_MODEL)
+        ).all()
+        if sorted(stored) == sorted(chunk.text for chunk in chunks) and not force:
+            print(f"Catalogue already loaded ({len(stored)} chunks, {config.EMBED_MODEL})")
             return
 
         # Remove old chunks, for example from another embedding model
         session.execute(delete(CatalogueChunk))
 
-        chunks = read_chunks()
         vectors = llm.embed([chunk.text for chunk in chunks])
 
         session.add_all(
@@ -45,5 +45,5 @@ def main(force: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    # "python ingest.py --force" loads the catalogue again, for example after the PDF changed
+    # "python ingest.py --force" loads the catalogue again even if nothing changed
     main(force="--force" in sys.argv)

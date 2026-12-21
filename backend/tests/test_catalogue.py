@@ -18,6 +18,8 @@ def test_catalogue_matches_closed_list() -> None:
 def test_code_entry_text() -> None:
     entry = next(chunk for chunk in read_chunks() if chunk.code == "M-204")
     assert entry.page == 2
+    assert entry.title == "M-204 Durchmesser außerhalb der Toleranz"
+    assert entry.text.startswith("Code: M-204\nBezeichnung: Durchmesser außerhalb der Toleranz\n")
     assert "Stationen: L3 S32, L3 S33" in entry.text
     assert "jeden Fall sofort an die Qualitätssicherung melden" in entry.text
     assert listed_stations(entry.text) == [32, 33]

@@ -31,7 +31,10 @@ class Chunk:
         if self.code is None:
             # PDF lines break in the middle of sentences, so join them with spaces
             return self.title + "\n" + " ".join(self.lines)
-        return self.title + "\n" + "\n".join(join_fields(self.lines))
+        # Every line gets a field name. Without "Bezeichnung:" the small model did not see
+        # that the words after the code are its name and mostly left them out (see eval/).
+        name = self.title.removeprefix(self.code).strip()
+        return "\n".join([f"Code: {self.code}", f"Bezeichnung: {name}", *join_fields(self.lines)])
 
 
 # Turn "Stationen L0 S0, L0 S1" into "Stationen: L0 S0, L0 S1"
