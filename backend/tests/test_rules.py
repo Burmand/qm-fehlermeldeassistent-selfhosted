@@ -1,0 +1,73 @@
+# Tests for the fixed rules from v1: code check and station check
+import pytest
+
+from rules import (
+    KNOWN_CODES,
+    find_code,
+    find_station,
+    is_known_code,
+    station_exists,
+    station_id,
+    station_on_line,
+)
+
+
+# Codes in other spellings are written the same way as in v1
+@pytest.mark.parametrize(
+    "text, code",
+    [
+        ("Was bedeutet Fehlercode M-204?", "M-204"),
+        ("Was muss ich bei k102 tun?", "K-102"),
+        ("Code u 301 an Station 24", "U-301"),
+        ("Fehler M - 205 auf Linie 2", "M-205"),
+    ],
+)
+def test_find_code(text: str, code: str) -> None:
+    assert find_code(text) == code
+
+
+# Text without a code, and station numbers are not mistaken for codes
+@pytest.mark.parametrize("text", ["Was bedeutet der Code auf dem Prüfprotokoll?", "Linie 3, Station 42, 5 Teile"])
+def test_find_code_without_code(text: str) -> None:
+    assert find_code(text) is None
+
+
+# Only the 11 catalogue codes pass the closed list
+def test_known_codes() -> None:
+    assert len(KNOWN_CODES) == 11
+    assert all(is_known_code(code) for code in KNOWN_CODES)
+    assert not is_known_code("U-303")
+    assert not is_known_code("S-101")
+
+
+@pytest.mark.parametrize(
+    "text, station",
+    [("an Station 42", 42), ("station S32", 32), ("Station s 0", 0), ("Linie 3, 5 Teile", None)],
+)
+def test_find_station(text: str, station: int | None) -> None:
+    assert find_station(text) == station
+
+
+# S42, S46 and everything above S51 do not exist
+@pytest.mark.parametrize("station, exists", [(0, True), (23, True), (24, True), (51, True), (42, False), (46, False), (52, False)])
+def test_station_exists(station: int, exists: bool) -> None:
+    assert station_exists(station) == exists
+
+
+# The borders of every line
+@pytest.mark.parametrize(
+    "line, station, valid",
+    [
+        (0, 0, True), (0, 23, True), (0, 24, False),
+        (1, 24, True), (1, 25, True), (1, 26, False),
+        (2, 26, True), (2, 28, True), (2, 29, False),
+        (3, 29, True), (3, 42, False), (3, 46, False), (3, 51, True), (3, 52, False),
+        (4, 1, False),
+    ],
+)
+def test_station_on_line(line: int, station: int, valid: bool) -> None:
+    assert station_on_line(line, station) == valid
+
+
+def test_station_id() -> None:
+    assert station_id(3, 32) == "L3_S32"
