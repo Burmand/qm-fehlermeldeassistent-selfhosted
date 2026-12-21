@@ -1,0 +1,9 @@
+# Prometheus reads the metrics of the API every 15 seconds.
+# The API also times the calls to the speech service, so that one needs no metrics of its own.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: api
+    static_configs:
+      - targets: ["api:8000"]

@@ -1,0 +1,64 @@
+# Changes for a Linux server, on top of compose.yaml.
+# Used with COMPOSE_FILE=compose.yaml:compose.prod.yaml in .env, see docs/deployment.md.
+#
+# - Only Caddy is reachable from outside, on 80 and 443 with HTTPS
+# - Every service starts again after a crash or a reboot
+# - Container logs are rotated, so they cannot fill the disk
+
+# Settings that every long running service gets
+x-server: &server
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "5"
+
+services:
+  # Docker opens published ports in the firewall by itself, even past ufw.
+  # So the ports of compose.yaml are removed here instead of only blocked in the firewall.
+  db:
+    <<: *server
+    ports: !reset []
+
+  ollama:
+    <<: *server
+
+  speech:
+    <<: *server
+    ports: !reset []
+
+  api:
+    <<: *server
+    ports: !reset []
+
+  web:
+    <<: *server
+    ports: !reset []
+
+  # HTTPS in front of the page. Browsers only allow the microphone on HTTPS.
+  caddy:
+    <<: *server
+    image: caddy:2.11.9
+    depends_on:
+      - web
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env, for example qm.example.org}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates live here, so they survive a restart
+      - caddy_data:/data
+      - caddy_config:/config
+
+  prometheus:
+    <<: *server
+
+  grafana:
+    <<: *server
+
+volumes:
+  caddy_data:
+  caddy_config:

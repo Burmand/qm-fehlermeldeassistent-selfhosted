@@ -1,0 +1,8 @@
+# Load the dashboards in /var/lib/grafana/dashboards on start
+apiVersion: 1
+
+providers:
+  - name: QM-Fehlermeldeassistent
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

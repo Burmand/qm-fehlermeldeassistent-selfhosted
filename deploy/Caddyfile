@@ -1,0 +1,17 @@
+# Caddy gets a certificate for DOMAIN from Let's Encrypt and renews it by itself.
+# That needs a public DNS name that points to the server and ports 80 and 443 open.
+# In a network without a public name, add "tls internal" in the block below. Caddy then signs
+# the certificate itself, and the browsers of the workers have to trust Caddy's root certificate.
+{$DOMAIN} {
+	encode gzip
+
+	# The assistant has no login yet. If the page has to be reachable from outside the plant
+	# network, at least put a password in front of it. Make the hash with
+	#   docker compose exec caddy caddy hash-password
+	# and remove the # of the next three lines.
+	# basic_auth {
+	# 	werk <hash>
+	# }
+
+	reverse_proxy web:80
+}
