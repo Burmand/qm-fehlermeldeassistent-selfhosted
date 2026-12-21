@@ -31,6 +31,27 @@ class ReportResponse(ReportCreate):
     created_at: datetime
 
 
+# The text of a spoken or typed report, before it is split into fields
+class ReportText(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+
+
+# The fields read from the text. Empty fields still have to be filled in on the page.
+class ReportDraft(BaseModel):
+    line: int | None = None
+    station: int | None = None
+    defect_type: DefectType | None = None
+    quantity: int | None = None
+    description: str
+    missing: list[str] = []
+    hints: list[str] = []
+
+
+# What the speech service understood
+class Transcript(BaseModel):
+    text: str
+
+
 # A question about a defect code
 class ExplainRequest(BaseModel):
     question: str = Field(min_length=1, max_length=1000)

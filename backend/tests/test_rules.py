@@ -4,8 +4,12 @@ import pytest
 from rules import (
     KNOWN_CODES,
     find_code,
+    find_defect_type,
+    find_line,
+    find_quantity,
     find_station,
     is_known_code,
+    line_of_station,
     station_exists,
     station_id,
     station_on_line,
@@ -42,7 +46,10 @@ def test_known_codes() -> None:
 
 @pytest.mark.parametrize(
     "text, station",
-    [("an Station 42", 42), ("station S32", 32), ("Station s 0", 0), ("Linie 3, 5 Teile", None)],
+    [
+        ("an Station 42", 42), ("station S32", 32), ("Station s 0", 0), ("Linie 3, 5 Teile", None),
+        ("an Station drei", 3), ("Station sechs", 6), ("Station null", 0),
+    ],
 )
 def test_find_station(text: str, station: int | None) -> None:
     assert find_station(text) == station
@@ -71,3 +78,44 @@ def test_station_on_line(line: int, station: int, valid: bool) -> None:
 
 def test_station_id() -> None:
     assert station_id(3, 32) == "L3_S32"
+
+
+# Lines as digits, with L, or as a word
+@pytest.mark.parametrize(
+    "text, line",
+    [("Auf Linie 3 an Station 32", 3), ("linie L1", 1), ("Linie drei", 3), ("Linie null", 0), ("Station 32", None)],
+)
+def test_find_line(text: str, line: int | None) -> None:
+    assert find_line(text) == line
+
+
+# Number of parts as digits or words, singular and plural
+@pytest.mark.parametrize(
+    "text, quantity",
+    [
+        ("sind 2 Teile undicht", 2), ("zwei Teile", 2), ("ein Teil ist verkratzt", 1),
+        ("5 Stück", 5), ("bei 12 Teilen", 12), ("Station 32", None),
+    ],
+)
+def test_find_quantity(text: str, quantity: int | None) -> None:
+    assert find_quantity(text) == quantity
+
+
+# The synonyms of v1, and "Maßnahme" is not a Maßabweichung
+@pytest.mark.parametrize(
+    "text, defect_type",
+    [
+        ("2 Teile sind undicht", "Undichtigkeit"), ("das Teil leckt", "Undichtigkeit"),
+        ("Gehäuse ist nicht dicht", "Undichtigkeit"), ("Oberseite verkratzt", "Kratzer"),
+        ("Riefen an der Dichtfläche", "Kratzer"), ("Bohrung zu groß", "Maßabweichung"),
+        ("außerhalb der Toleranz", "Maßabweichung"), ("Maßabweichung an Station 26", "Maßabweichung"),
+        ("etwas anderes", "Sonstiges"), ("erste Maßnahme gemacht", None),
+    ],
+)
+def test_find_defect_type(text: str, defect_type: str | None) -> None:
+    assert find_defect_type(text) == defect_type
+
+
+@pytest.mark.parametrize("station, line", [(0, 0), (23, 0), (24, 1), (27, 2), (32, 3), (42, None), (60, None)])
+def test_line_of_station(station: int, line: int | None) -> None:
+    assert line_of_station(station) == line

@@ -20,6 +20,13 @@ OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "openai/gpt-4o-mini")
 OPENROUTER_BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 
+# Speech to text. By default the local Whisper service in compose.yaml. Any service with the
+# OpenAI audio API works too, for example SPEECH_BASE_URL=https://api.openai.com/v1 with SPEECH_MODEL=whisper-1.
+SPEECH_BASE_URL = os.environ.get("SPEECH_BASE_URL", "http://localhost:8001/v1")
+SPEECH_MODEL = os.environ.get("SPEECH_MODEL", "small")
+SPEECH_API_KEY = os.environ.get("SPEECH_API_KEY", "")
+SPEECH_TIMEOUT_SECONDS = float(os.environ.get("SPEECH_TIMEOUT_SECONDS", "120"))
+
 # Catalogue chunks below this cosine similarity count as "nothing relevant found"
 MIN_SIMILARITY = float(os.environ.get("MIN_SIMILARITY", "0.3"))
 

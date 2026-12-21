@@ -7,3 +7,5 @@ pgvector==0.5.1
 pypdf==7.4.2
 httpx==0.29.0
 python-dotenv==1.2.4
+python-multipart==0.0.37
+prometheus-client==0.27.0

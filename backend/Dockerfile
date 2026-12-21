@@ -14,5 +14,6 @@ USER app
 
 EXPOSE 8000
 
-# Create the tables, load the catalogue into pgvector, then start the API
-CMD ["sh", "-c", "alembic upgrade head && python ingest.py && uvicorn main:app --host 0.0.0.0 --port 8000"]
+# Create the tables, load the catalogue into pgvector, then start the API.
+# The API writes its own JSON log line per request, so the uvicorn access log is off.
+CMD ["sh", "-c", "alembic upgrade head && python ingest.py && uvicorn main:app --host 0.0.0.0 --port 8000 --no-access-log"]
