@@ -1,6 +1,17 @@
-// Page logic: ask about a code, check and save a report, show saved reports
+// Page logic: ask about a code, check and save a report, show saved reports, voice input
 import "./style.css";
-import { checkReport, explain, getHealth, listReports, saveReport, type ReportInput } from "./api";
+import {
+  checkReport,
+  explain,
+  getHealth,
+  listReports,
+  parseReport,
+  saveReport,
+  transcribe,
+  type ReportDraft,
+  type ReportInput,
+} from "./api";
+import { startRecording } from "./recorder";
 
 const statusLine = document.querySelector<HTMLParagraphElement>("#status")!;
 const explainForm = document.querySelector<HTMLFormElement>("#explain-form")!;
@@ -9,6 +20,9 @@ const explainResult = document.querySelector<HTMLDivElement>("#explain-result")!
 const reportForm = document.querySelector<HTMLFormElement>("#report-form")!;
 const reportResult = document.querySelector<HTMLDivElement>("#report-result")!;
 const reportRows = document.querySelector<HTMLTableSectionElement>("#reports")!;
+const questionVoice = document.querySelector<HTMLButtonElement>("#question-voice")!;
+const reportVoice = document.querySelector<HTMLButtonElement>("#report-voice")!;
+const voiceResult = document.querySelector<HTMLDivElement>("#voice-result")!;
 
 // Create an element with text. textContent (not innerHTML), so model output can never inject HTML.
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = "", className = "") {
@@ -22,7 +36,9 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = "", class
 async function showStatus() {
   try {
     const health = await getHealth();
-    statusLine.textContent = `Modell: ${health.chat_model} (${health.llm_provider}), Embeddings: ${health.embed_model}`;
+    statusLine.textContent =
+      `Modell: ${health.chat_model} (${health.llm_provider}), Embeddings: ${health.embed_model}, ` +
+      `Sprache: Whisper ${health.speech_model}`;
   } catch {
     statusLine.textContent = "Die API ist noch nicht erreichbar.";
   }
@@ -94,6 +110,7 @@ async function save(report: ReportInput) {
     const saved = await saveReport(report);
     reportResult.replaceChildren(element("p", `Gespeichert. Referenznummer ${saved.id.slice(0, 8)}`, "answer"));
     reportForm.reset();
+    voiceResult.replaceChildren();
     await showReports();
   } catch (error) {
     reportResult.replaceChildren(element("p", (error as Error).message, "error"));
@@ -116,6 +133,84 @@ async function showReports() {
     }),
   );
 }
+
+// --- Spracheingabe ---
+
+// One button starts and stops the recording, then the speech service turns it into text
+function voiceButton(button: HTMLButtonElement, output: HTMLElement, onText: (text: string) => Promise<void> | void) {
+  const label = button.textContent ?? "";
+  let stop: (() => Promise<Blob>) | null = null;
+
+  button.addEventListener("click", async () => {
+    try {
+      if (stop === null) {
+        stop = await startRecording();
+        button.textContent = "Stopp";
+        output.replaceChildren(element("p", "Aufnahme läuft ... zum Beenden auf Stopp klicken.", "muted"));
+        return;
+      }
+      const audio = await stop();
+      stop = null;
+      button.textContent = label;
+      button.disabled = true;
+      output.replaceChildren(element("p", "Wandle Sprache in Text um ...", "muted"));
+
+      const { text } = await transcribe(audio);
+      if (!text) {
+        output.replaceChildren(element("p", "Ich habe nichts verstanden. Bitte noch einmal.", "notice"));
+        return;
+      }
+      output.replaceChildren();
+      await onText(text);
+    } catch (error) {
+      stop = null;
+      button.textContent = label;
+      // The browser names a refused microphone NotAllowedError
+      const message = (error as Error).name === "NotAllowedError"
+        ? "Bitte erlaub den Zugriff aufs Mikrofon."
+        : (error as Error).message;
+      output.replaceChildren(element("p", message, "error"));
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+// A spoken question goes into the question field, so the worker can correct it before asking
+voiceButton(questionVoice, explainResult, (text) => {
+  questionInput.value = text;
+  questionInput.focus();
+  explainResult.replaceChildren(element("p", "Bitte prüf die Frage und klick auf Fragen.", "muted"));
+});
+
+const FIELD_NAMES: Record<string, string> = {
+  line: "Linie",
+  station: "Station",
+  defect_type: "Fehlerart",
+  quantity: "Anzahl Teile",
+};
+
+// Put the fields read from the text into the form. Nothing is saved, the worker still checks and confirms.
+function fillReportForm(draft: ReportDraft) {
+  const field = (name: string) => reportForm.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`[name="${name}"]`)!;
+  field("line").value = draft.line === null ? "" : String(draft.line);
+  field("station").value = draft.station === null ? "" : String(draft.station);
+  field("defect_type").value = draft.defect_type ?? "";
+  field("quantity").value = draft.quantity === null ? "" : String(draft.quantity);
+  field("description").value = draft.description;
+
+  reportResult.replaceChildren();
+  voiceResult.replaceChildren(element("p", `Verstanden: "${draft.description}"`, "muted"));
+  for (const hint of draft.hints) voiceResult.append(element("p", hint, "hint"));
+  const missing = draft.missing.map((name) => FIELD_NAMES[name]);
+  voiceResult.append(
+    missing.length
+      ? element("p", `Bitte noch ausfüllen: ${missing.join(", ")}.`, "notice")
+      : element("p", "Bitte prüf die Felder und klick auf Prüfen.", "answer"),
+  );
+}
+
+voiceButton(reportVoice, voiceResult, async (text) => fillReportForm(await parseReport(text)));
 
 showStatus();
 showReports().catch(() => undefined);

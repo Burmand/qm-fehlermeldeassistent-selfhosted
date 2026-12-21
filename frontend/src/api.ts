@@ -30,19 +30,33 @@ export type Report = ReportInput & {
   created_at: string;
 };
 
+// The fields read from a spoken or typed report. null means not found in the text.
+export type ReportDraft = {
+  line: number | null;
+  station: number | null;
+  defect_type: string | null;
+  quantity: number | null;
+  description: string;
+  missing: string[];
+  hints: string[];
+};
+
 export type Health = {
   status: string;
   llm_provider: string;
   chat_model: string;
   embed_model: string;
+  speech_model: string;
 };
 
-// Send a request and turn FastAPI errors into one readable message
+// Send a request and turn FastAPI errors into one readable message.
+// A recording goes as FormData (multipart), everything else as JSON.
 async function request<T>(path: string, body?: unknown): Promise<T> {
+  const isForm = body instanceof FormData;
   const response = await fetch(`/api${path}`, {
     method: body === undefined ? "GET" : "POST",
-    headers: { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: body === undefined || isForm ? undefined : { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
   });
   const data = await response.json().catch(() => null);
 
@@ -63,3 +77,12 @@ export const checkReport = (report: ReportInput) =>
   request<{ station_id: string; summary: string }>("/reports/check", report);
 export const saveReport = (report: ReportInput) => request<Report>("/reports", report);
 export const listReports = () => request<Report[]>("/reports");
+
+// Voice input: recording to text, then text to report fields
+export function transcribe(audio: Blob) {
+  const form = new FormData();
+  const extension = audio.type.includes("ogg") ? "ogg" : "webm";
+  form.append("file", audio, `aufnahme.${extension}`);
+  return request<{ text: string }>("/transcribe", form);
+}
+export const parseReport = (text: string) => request<ReportDraft>("/reports/parse", { text });

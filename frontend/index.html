@@ -17,15 +17,22 @@
         <form id="explain-form">
           <input id="question" placeholder="Was bedeutet Fehlercode M-204?" required maxlength="1000" />
           <button type="submit">Fragen</button>
+          <button type="button" id="question-voice" class="secondary">Sprechen</button>
         </form>
         <div id="explain-result"></div>
       </section>
 
       <section>
         <h2>Fehler melden</h2>
+        <p class="muted">
+          Eintippen oder einsprechen, zum Beispiel: "Auf Linie 3 an Station 32 sind 2 Teile undicht."
+          <button type="button" id="report-voice" class="secondary">Fehler einsprechen</button>
+        </p>
+        <div id="voice-result"></div>
         <form id="report-form" class="grid">
           <label>Linie
-            <select name="line">
+            <select name="line" required>
+              <option value="">bitte wählen</option>
               <option value="0">L0</option>
               <option value="1">L1</option>
               <option value="2">L2</option>
@@ -36,7 +43,8 @@
             <input name="station" type="number" min="0" required />
           </label>
           <label>Fehlerart
-            <select name="defect_type">
+            <select name="defect_type" required>
+              <option value="">bitte wählen</option>
               <option>Kratzer</option>
               <option>Maßabweichung</option>
               <option>Undichtigkeit</option>
