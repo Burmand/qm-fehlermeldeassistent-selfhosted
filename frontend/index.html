@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QM-Fehlermeldeassistent</title>
+  </head>
+  <body>
+    <header>
+      <h1>QM-Fehlermeldeassistent</h1>
+      <p id="status" class="muted">Verbinde mit der API ...</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Fehlercode erklären</h2>
+        <form id="explain-form">
+          <input id="question" placeholder="Was bedeutet Fehlercode M-204?" required maxlength="1000" />
+          <button type="submit">Fragen</button>
+        </form>
+        <div id="explain-result"></div>
+      </section>
+
+      <section>
+        <h2>Fehler melden</h2>
+        <form id="report-form" class="grid">
+          <label>Linie
+            <select name="line">
+              <option value="0">L0</option>
+              <option value="1">L1</option>
+              <option value="2">L2</option>
+              <option value="3">L3</option>
+            </select>
+          </label>
+          <label>Station
+            <input name="station" type="number" min="0" required />
+          </label>
+          <label>Fehlerart
+            <select name="defect_type">
+              <option>Kratzer</option>
+              <option>Maßabweichung</option>
+              <option>Undichtigkeit</option>
+              <option>Sonstiges</option>
+            </select>
+          </label>
+          <label>Anzahl Teile
+            <input name="quantity" type="number" min="1" max="1000" value="1" required />
+          </label>
+          <label class="wide">Beschreibung
+            <textarea name="description" rows="2" minlength="3" maxlength="2000" required></textarea>
+          </label>
+          <button type="submit">Prüfen</button>
+        </form>
+        <div id="report-result"></div>
+
+        <h3>Gespeicherte Meldungen</h3>
+        <table>
+          <thead>
+            <tr><th>Zeit</th><th>Station</th><th>Fehlerart</th><th>Teile</th><th>Referenz</th></tr>
+          </thead>
+          <tbody id="reports"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
