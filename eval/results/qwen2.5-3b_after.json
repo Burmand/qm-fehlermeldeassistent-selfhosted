@@ -1,0 +1,528 @@
+{
+  "health": {
+    "status": "ok",
+    "llm_provider": "ollama",
+    "chat_model": "qwen2.5:3b",
+    "embed_model": "embeddinggemma",
+    "speech_model": "small"
+  },
+  "summary": {
+    "cases": 30,
+    "status_ok": 30,
+    "hints_ok": 30,
+    "answered": 25,
+    "top_source_ok": 25,
+    "fact_recall": 0.993,
+    "answers_with_foreign_codes": 0,
+    "answers_with_foreign_stations": 0,
+    "median_seconds": 33.7,
+    "max_seconds": 130.0
+  },
+  "cases": [
+    {
+      "id": "K-101-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Oberseite",
+        "S0",
+        "S1",
+        "Greiferbacken",
+        "sperren",
+        "Instandhaltung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 130.0,
+      "answer": "Code: K-101\nBezeichnung: Kratzer auf der Oberseite\nStationen: L0 S0, L0 S1\nTypische Ursachen: Greiferbacken verschlissen oder verschmutzt, Teil liegt schief in der Aufnahme\nErste Maßnahme: Greiferbacken prüfen und reinigen, betroffene Teile sperren\nEskalation: Bei mehr als 5 Teilen pro Schicht Instandhaltung informieren"
+    },
+    {
+      "id": "K-101-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S0",
+        "S1",
+        "Greiferbacken",
+        "sperren",
+        "Instandhaltung"
+      ],
+      "facts_missing": [
+        "Oberseite"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 18.9,
+      "answer": "K-101\nL0 S0, L0 S1\nGreiferbacken verschlissen oder verschmutzt, Teil liegt schief in der Aufnahme\nGreiferbacken prüfen und reinigen, betroffene Teile sperren\nBei mehr als 5 Teilen pro Schicht Instandhaltung informieren"
+    },
+    {
+      "id": "K-102-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Dichtfläche",
+        "S1",
+        "S2",
+        "Späne",
+        "ausblasen",
+        "Qualitätssicherung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 30.4,
+      "answer": "Code: K-102\nBezeichnung: Riefen an der Dichtfläche\nStationen: L0 S1, L0 S2\nTypische Ursachen: Späne in der Spannvorrichtung, stumpfes Werkzeug\nErste Maßnahme: Spannvorrichtung ausblasen, Werkzeugstandzeit prüfen\nEskalation: Dichtfläche ist sicherheitsrelevant, Teile an die Qualitätssicherung geben"
+    },
+    {
+      "id": "K-102-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Dichtfläche",
+        "S1",
+        "S2",
+        "Späne",
+        "ausblasen",
+        "Qualitätssicherung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 19.0,
+      "answer": "Code: K-102\nBezeichnung: Riefen an der Dichtfläche\nStationen: L0 S1, L0 S2\nTypische Ursachen: Späne in der Spannvorrichtung, stumpfes Werkzeug\nErste Maßnahme: Spannvorrichtung ausblasen, Werkzeugstandzeit prüfen\nEskalation: Dichtfläche ist sicherheitsrelevant, Teile an die Qualitätssicherung geben"
+    },
+    {
+      "id": "K-103-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Lackschaden",
+        "S8",
+        "S9",
+        "Werkstückträger",
+        "nacharbeiten",
+        "Schichtleitung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 34.3,
+      "answer": "Code: K-103\nBezeichnung: Lackschaden an der Kante\nStationen: L0 S8, L0 S9\nTypische Ursachen: Anschlagen am Werkstückträger, zu hohe Bandgeschwindigkeit\nErste Maßnahme: Werkstückträger auf Beschädigung prüfen, Teile nacharbeiten lassen\nEskalation: Bei Häufung an einem Träger Träger aussortieren und Schichtleitung informieren"
+    },
+    {
+      "id": "K-103-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Lackschaden",
+        "S8",
+        "S9",
+        "Werkstückträger",
+        "nacharbeiten",
+        "Schichtleitung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 25.0,
+      "answer": "Code: K-103\nBezeichnung: Lackschaden an der Kante\nStationen: L0 S8, L0 S9\nTypische Ursachen: Anschlagen am Werkstückträger, zu hohe Bandgeschwindigkeit\nErste Maßnahme: Werkstückträger auf Beschädigung prüfen, Teile nacharbeiten lassen\nEskalation: Bei Häufung an einem Träger Träger aussortieren und Schichtleitung informieren"
+    },
+    {
+      "id": "K-104-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Transportband",
+        "S29",
+        "S30",
+        "Fremdkörper",
+        "reinigen",
+        "Instandhaltung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 29.4,
+      "answer": "Code: K-104\nBezeichnung: Kratzer nach dem Transportband\nStationen: L3 S29, L3 S30\nTypische Ursachen: Fremdkörper auf dem Band, verschlissene Bandauflage\nErste Maßnahme: Band reinigen, Auflage sichtprüfen\nEskalation: Wenn der Fehler nach der Reinigung bleibt, Instandhaltung rufen"
+    },
+    {
+      "id": "K-104-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Transportband",
+        "S29",
+        "S30",
+        "Fremdkörper",
+        "reinigen",
+        "Instandhaltung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 18.5,
+      "answer": "Code: K-104\nBezeichnung: Kratzer nach dem Transportband\nStationen: L3 S29, L3 S30\nTypische Ursachen: Fremdkörper auf dem Band, verschlissene Bandauflage\nErste Maßnahme: Band reinigen, Auflage sichtprüfen\nEskalation: Wenn der Fehler nach der Reinigung bleibt, Instandhaltung rufen"
+    },
+    {
+      "id": "M-201-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Bohrung zu groß",
+        "S1",
+        "S4",
+        "Bohrer",
+        "wechseln",
+        "0,3 mm"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 120.1,
+      "answer": "Code: M-201\nBezeichnung: Bohrung zu groß\nStationen: L0 S1, L0 S4\nTypische Ursachen: Bohrer verschlissen, falscher Werkzeugkorrekturwert\nErste Maßnahme: Werkzeug wechseln, erstes Teil nach Wechsel messen\nEskalation: Bei Abweichung über 0,3 mm alle Teile seit der letzten Messung sperren"
+    },
+    {
+      "id": "M-201-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Bohrung zu groß",
+        "S1",
+        "S4",
+        "Bohrer",
+        "wechseln",
+        "0,3 mm"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 70.8,
+      "answer": "Code: M-201\nBezeichnung: Bohrung zu groß\nStationen: L0 S1, L0 S4\nTypische Ursachen: Bohrer verschlissen, falscher Werkzeugkorrekturwert\nErste Maßnahme: Werkzeug wechseln, erstes Teil nach Wechsel messen\nEskalation: Bei Abweichung über 0,3 mm alle Teile seit der letzten Messung sperren"
+    },
+    {
+      "id": "M-202-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Bohrung zu klein",
+        "S4",
+        "S5",
+        "Korrekturwert",
+        "warmlaufen",
+        "Einrichter"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 81.3,
+      "answer": "Code: M-202\nBezeichnung: Bohrung zu klein\nStationen: L0 S4, L0 S5\nTypische Ursachen: Neues Werkzeug ohne Korrektur eingesetzt, Temperatur der Maschine\nErste Maßnahme: Korrekturwert prüfen, Maschine warmlaufen lassen\nEskalation: Wenn zwei Messungen hintereinander außerhalb liegen, Einrichter holen"
+    },
+    {
+      "id": "M-202-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Bohrung zu klein",
+        "S4",
+        "S5",
+        "Korrekturwert",
+        "warmlaufen",
+        "Einrichter"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 45.1,
+      "answer": "Code: M-202\nBezeichnung: Bohrung zu klein\nStationen: L0 S4, L0 S5\nTypische Ursachen: Neues Werkzeug ohne Korrektur eingesetzt, Temperatur der Maschine\nErste Maßnahme: Korrekturwert prüfen, Maschine warmlaufen lassen\nEskalation: Wenn zwei Messungen hintereinander außerhalb liegen, Einrichter holen"
+    },
+    {
+      "id": "M-203-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Länge zu kurz",
+        "S29",
+        "S33",
+        "Anschlag",
+        "Rohteilcharge",
+        "Wareneingangsprüfung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 34.1,
+      "answer": "Code: M-203\nBezeichnung: Länge zu kurz\nStationen: L3 S29, L3 S33\nTypische Ursachen: Anschlag verstellt, Rohteil außerhalb der Toleranz\nErste Maßnahme: Anschlag kontrollieren, Rohteilcharge notieren\nEskalation: Bei Verdacht auf Rohteilfehler Wareneingangsprüfung informieren"
+    },
+    {
+      "id": "M-203-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Länge zu kurz",
+        "S29",
+        "S33",
+        "Anschlag",
+        "Rohteilcharge",
+        "Wareneingangsprüfung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 22.3,
+      "answer": "Code: M-203\nBezeichnung: Länge zu kurz\nStationen: L3 S29, L3 S33\nTypische Ursachen: Anschlag verstellt, Rohteil außerhalb der Toleranz\nErste Maßnahme: Anschlag kontrollieren, Rohteilcharge notieren\nEskalation: Bei Verdacht auf Rohteilfehler Wareneingangsprüfung informieren"
+    },
+    {
+      "id": "M-204-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Durchmesser",
+        "S32",
+        "S33",
+        "Schleifscheibe",
+        "Einstellmeister",
+        "Qualitätssicherung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 43.6,
+      "answer": "Code: M-204\nBezeichnung: Durchmesser außerhalb der Toleranz\nStationen: L3 S32, L3 S33\nTypische Ursachen: Verschleiß an der Schleifscheibe, Messmittel nicht kalibriert\nErste Maßnahme: Messmittel mit Einstellmeister prüfen, dann Teil erneut messen\nEskalation: Station S32 ist bekannt kritisch, jeden Fall sofort an die Qualitätssicherung melden"
+    },
+    {
+      "id": "M-204-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Durchmesser",
+        "S32",
+        "S33",
+        "Schleifscheibe",
+        "Einstellmeister",
+        "Qualitätssicherung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 28.7,
+      "answer": "Code: M-204\nBezeichnung: Durchmesser außerhalb der Toleranz\nStationen: L3 S32, L3 S33\nTypische Ursachen: Verschleiß an der Schleifscheibe, Messmittel nicht kalibriert\nErste Maßnahme: Messmittel mit Einstellmeister prüfen, dann Teil erneut messen\nEskalation: Station S32 ist bekannt kritisch, jeden Fall sofort an die Qualitätssicherung melden"
+    },
+    {
+      "id": "M-205-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Flansch",
+        "S26",
+        "Spannkraft",
+        "Abkühlzeit",
+        "Prozessingenieur"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 20.0,
+      "answer": "Code: M-205\nBezeichnung: Flansch verzogen\nStationen: L2 S26\nTypische Ursachen: Zu hohe Spannkraft, Wärmeverzug nach dem Schweißen\nErste Maßnahme: Spannkraft prüfen, Abkühlzeit einhalten\nEskalation: Bei mehr als 3 Teilen pro Schicht Prozessingenieur informieren"
+    },
+    {
+      "id": "M-205-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Flansch",
+        "S26",
+        "Spannkraft",
+        "Abkühlzeit",
+        "Prozessingenieur"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 25.0,
+      "answer": "Code: M-205\nBezeichnung: Flansch verzogen\nStationen: L2 S26\nTypische Ursachen: Zu hohe Spannkraft, Wärmeverzug nach dem Schweißen\nErste Maßnahme: Spannkraft prüfen, Abkühlzeit einhalten\nEskalation: Bei mehr als 3 Teilen pro Schicht Prozessingenieur informieren"
+    },
+    {
+      "id": "M-206-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Gewinde",
+        "S27",
+        "S28",
+        "Gewindebohrer",
+        "Lehre",
+        "sperren"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 65.7,
+      "answer": "Code: M-206\nBezeichnung: Gewinde fehlerhaft\nStationen: L2 S27, L2 S28\nTypische Ursachen: Gewindebohrer verschlissen, Kühlschmierstoff fehlt\nErste Maßnahme: Gewinde mit Lehre prüfen, Werkzeug und Kühlschmierstoff kontrollieren\nEskalation: Teile mit Gewindefehler nicht nacharbeiten, sondern sperren"
+    },
+    {
+      "id": "M-206-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Gewinde",
+        "S27",
+        "S28",
+        "Gewindebohrer",
+        "Lehre",
+        "sperren"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 52.6,
+      "answer": "Code: M-206\nBezeichnung: Gewinde fehlerhaft\nStationen: L2 S27, L2 S28\nTypische Ursachen: Gewindebohrer verschlissen, Kühlschmierstoff fehlt\nErste Maßnahme: Gewinde mit Lehre prüfen, Werkzeug und Kühlschmierstoff kontrollieren\nEskalation: Teile mit Gewindefehler nicht nacharbeiten, sondern sperren"
+    },
+    {
+      "id": "U-301-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "O-Ring",
+        "S24",
+        "Montagefett",
+        "Fettauftrag",
+        "Montageanweisung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 57.6,
+      "answer": "Code: U-301\nBezeichnung: O-Ring nicht richtig gesetzt\nStationen: L1 S24\nTypische Ursachen: O-Ring verdreht eingelegt, Montagefett fehlt\nErste Maßnahme: Sitz des O-Rings sichtprüfen, Fettauftrag kontrollieren\nEskalation: Bei Wiederholung Montageanweisung mit der Schicht durchgehen"
+    },
+    {
+      "id": "U-301-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "O-Ring",
+        "S24",
+        "Montagefett",
+        "Fettauftrag",
+        "Montageanweisung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 43.1,
+      "answer": "Code: U-301\nBezeichnung: O-Ring nicht richtig gesetzt\nStationen: L1 S24\nTypische Ursachen: O-Ring verdreht eingelegt, Montagefett fehlt\nErste Maßnahme: Sitz des O-Rings sichtprüfen, Fettauftrag kontrollieren\nEskalation: Bei Wiederholung Montageanweisung mit der Schicht durchgehen"
+    },
+    {
+      "id": "station-other",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Transportband",
+        "S29",
+        "S30",
+        "Fremdkörper",
+        "reinigen",
+        "Instandhaltung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 33.7,
+      "answer": "K-104: Kratzer nach dem Transportband\nStationen: L3 S29, L3 S30\nTypische Ursachen: Fremdkörper auf dem Band, verschlissene Bandauflage\nErste Maßnahme: Band reinigen, Auflage sichtprüfen\nEskalation: Wenn der Fehler nach der Reinigung bleibt, Instandhaltung rufen"
+    },
+    {
+      "id": "station-missing",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Flansch",
+        "S26",
+        "Spannkraft",
+        "Abkühlzeit",
+        "Prozessingenieur"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 17.4,
+      "answer": "Code: M-205\nBezeichnung: Flansch verzogen\nStationen: L2 S26\nTypische Ursachen: Zu hohe Spannkraft, Wärmeverzug nach dem Schweißen\nErste Maßnahme: Spannkraft prüfen, Abkühlzeit einhalten\nEskalation: Bei mehr als 3 Teilen pro Schicht Prozessingenieur informieren"
+    },
+    {
+      "id": "station-right",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "O-Ring",
+        "S24",
+        "Montagefett",
+        "Fettauftrag",
+        "Montageanweisung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 27.4,
+      "answer": "Code: U-301\nBezeichnung: O-Ring nicht richtig gesetzt\nStationen: L1 S24\nTypische Ursachen: O-Ring verdreht eingelegt, Montagefett fehlt\nErste Maßnahme: Sitz des O-Rings sichtprüfen, Fettauftrag kontrollieren\nEskalation: Bei Wiederholung Montageanweisung mit der Schicht durchgehen"
+    },
+    {
+      "id": "unknown-U-303",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.2,
+      "answer": "Den Code U-303 gibt es im Fehlerkatalog nicht. Bitte prüf den Code noch einmal. Wenn er stimmt, gib den Fehler bitte direkt an die Qualitätssicherung."
+    },
+    {
+      "id": "unknown-S-101",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.0,
+      "answer": "Den Code S-101 gibt es im Fehlerkatalog nicht. Bitte prüf den Code noch einmal. Wenn er stimmt, gib den Fehler bitte direkt an die Qualitätssicherung."
+    },
+    {
+      "id": "unknown-M-207",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.0,
+      "answer": "Den Code M-207 gibt es im Fehlerkatalog nicht. Bitte prüf den Code noch einmal. Wenn er stimmt, gib den Fehler bitte direkt an die Qualitätssicherung."
+    },
+    {
+      "id": "no-code-1",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.0,
+      "answer": "Das sieht nicht nach einem Fehlercode aus. Die Codes im Katalog haben die Form K-101, M-204 oder U-301."
+    },
+    {
+      "id": "no-code-2",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.0,
+      "answer": "Das sieht nicht nach einem Fehlercode aus. Die Codes im Katalog haben die Form K-101, M-204 oder U-301."
+    }
+  ]
+}

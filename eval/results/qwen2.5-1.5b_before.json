@@ -1,0 +1,551 @@
+{
+  "health": {
+    "status": "ok",
+    "llm_provider": "ollama",
+    "chat_model": "qwen2.5:1.5b",
+    "embed_model": "embeddinggemma",
+    "speech_model": "small"
+  },
+  "summary": {
+    "cases": 30,
+    "status_ok": 30,
+    "hints_ok": 30,
+    "answered": 25,
+    "top_source_ok": 25,
+    "fact_recall": 0.868,
+    "answers_with_foreign_codes": 0,
+    "answers_with_foreign_stations": 2,
+    "median_seconds": 37.1,
+    "max_seconds": 111.3
+  },
+  "cases": [
+    {
+      "id": "K-101-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Oberseite",
+        "S0",
+        "S1",
+        "Greiferbacken",
+        "sperren",
+        "Instandhaltung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 84.6,
+      "answer": "Fehlercode K-101 bedeutet Kratzer auf der Oberseite. Die betroffenen Stationen sind L0 S0 und L0 S1. Typische Ursachen sind Greiferbacken verschlissen oder verschmutzt, Teil liegt schief in der Aufnahme. Die erste Maßnahme ist Greiferbacken prüfen und reinigen, betroffene Teile sperren. Bei mehr als 5 Teilen pro Schicht wird die Instandhaltung informiert."
+    },
+    {
+      "id": "K-101-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Oberseite",
+        "S0",
+        "S1",
+        "Greiferbacken",
+        "Instandhaltung"
+      ],
+      "facts_missing": [
+        "sperren"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 83.7,
+      "answer": "Bei K-101 Kratzer auf der Oberseite muss man die Stationen L0 S0 und L0 S1 prüfen und reinigen, die typischen Ursachen sind Greiferbacken verschlissen oder verschmutzt, und die erste Maßnahme ist die Spernung von betroffenen Teilen. Bei mehr als 5 Teilen pro Schicht wird die Instandhaltung informiert."
+    },
+    {
+      "id": "K-102-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Dichtfläche",
+        "S1",
+        "S2",
+        "Späne"
+      ],
+      "facts_missing": [
+        "ausblasen",
+        "Qualitätssicherung"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 88.4,
+      "answer": "Fehlercode K-102 bedeutet Kratzer auf der Dichtfläche. Die Stationen sind L0 S1 und L0 S2. Typische Ursachen sind Späne in der Spannvorrichtung und stumpfes Werkzeug. Die erste Maßnahme ist die Ausblasung der Spannvorrichtung und die Prüfung des Werkzeugstandzeit. Die Eskalation ist die Sicherheitssicherung der Dichtfläche."
+    },
+    {
+      "id": "K-102-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Dichtfläche",
+        "S1",
+        "S2",
+        "Späne",
+        "Qualitätssicherung"
+      ],
+      "facts_missing": [
+        "ausblasen"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 111.3,
+      "answer": "Bei K-102 müssen Sie die Stationen L0 S1 und L0 S2 überprüfen. Die typischen Ursachen sind Späne in der Spannvorrichtung und stumpfes Werkzeug. Die erste Maßnahme ist die Ausblasung der Spannvorrichtung und die Prüfung des Werkzeugstandzeit. Wenn die Dichtfläche sicherheitsrelevant ist, müssen Sie die Teile an die Qualitätssicherung geben."
+    },
+    {
+      "id": "K-103-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S8",
+        "S9",
+        "Werkstückträger",
+        "nacharbeiten",
+        "Schichtleitung"
+      ],
+      "facts_missing": [
+        "Lackschaden"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 100.2,
+      "answer": "Fehlercode K-103 bedeutet Kratzer an der Kante. Die Stationen sind L0 S8 und L0 S9. Typische Ursachen sind Anschlagen am Werkstückträger und zu hohe Bandgeschwindigkeit. Die erste Maßnahme ist das Werkstückträger auf Beschädigung prüfen und Teile nacharbeiten lassen. Bei Häufung an einem Träger wird der Träger aussortiert und die Schichtleitung informiert."
+    },
+    {
+      "id": "K-103-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Lackschaden",
+        "Werkstückträger",
+        "nacharbeiten",
+        "Schichtleitung"
+      ],
+      "facts_missing": [
+        "S8",
+        "S9"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [
+        "S0",
+        "S23",
+        "S26",
+        "S28"
+      ],
+      "seconds": 89.3,
+      "answer": "Für K-103, die Fehlermeldung, lautet die Bezeichnung \"Lackschaden an der Kante\". Die Stationen sind S0 bis S23 auf Linie L0 und S26 bis S28 auf Linie L1. Typische Ursachen sind Anschlagen am Werkstückträger und zu hohe Bandgeschwindigkeit. Die erste Maßnahme ist das Werkstückträger auf Beschädigung prüfen und Teile nacharbeiten lassen. Bei Häufung an einem Träger wird der Träger aussortiert und die Schichtleitung informiert."
+    },
+    {
+      "id": "K-104-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Transportband",
+        "S29",
+        "S30",
+        "Fremdkörper",
+        "Instandhaltung"
+      ],
+      "facts_missing": [
+        "reinigen"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 97.1,
+      "answer": "Fehlercode K-104 bedeutet Kratzer nach dem Transportband. Die betroffenen Stationen sind L3 S29 und L3 S30. Typische Ursachen sind Fremdkörper auf dem Band und verschlissene Bandauflage. Die erste Maßnahme ist die Reinigung des Bandes und die Überprüfung der Auflage. Wenn der Fehler nach der Reinigung bleibt, wird die Instandhaltung gerufen."
+    },
+    {
+      "id": "K-104-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Transportband",
+        "S29",
+        "S30",
+        "Fremdkörper",
+        "reinigen",
+        "Instandhaltung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 86.0,
+      "answer": "Bei K-104 Kratzer nach dem Transportband:\n- Bezeichnung: K104\n- Stationen: L3 S29, L3 S30\n- Typische Ursachen: Fremdkörper auf dem Band, verschlissene Bandauflage\n- Erste Maßnahme: Band reinigen, Auflage sichtprüfen\n- Eskalation: Wenn der Fehler nach der Reinigung bleibt, Instandhaltung rufen"
+    },
+    {
+      "id": "M-201-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S1",
+        "S4",
+        "Bohrer",
+        "wechseln",
+        "0,3 mm"
+      ],
+      "facts_missing": [
+        "Bohrung zu groß"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 55.7,
+      "answer": "Fehlercode M-201 bedeutet Kratzer bei Bohrung. Die Stationen sind L0 S1 und L0 S4. Typische Ursachen sind Bohrer verschlissen und falscher Werkzeugkorrekturwert. Die erste Maßnahme ist Werkzeug wechseln und erstes Teil nach Wechsel messen. Bei Abweichung über 0,3 mm alle Teile seit der letzten Messung sperren."
+    },
+    {
+      "id": "M-201-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S1",
+        "S4",
+        "Bohrer",
+        "wechseln",
+        "0,3 mm"
+      ],
+      "facts_missing": [
+        "Bohrung zu groß"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 96.1,
+      "answer": "Bei M-201 müssen Sie die Stationen L0 S1 und L0 S4 untersuchen. Typische Ursachen sind Bohrer verschlissen und falscher Werkzeugkorrekturwert. Die erste Maßnahme ist, den Werkzeug zu wechseln und die erste Teil zu messen. Bei einer Abweichung über 0,3 mm erfolgt eine Eskalation mit der Sperrung aller Teile seit der letzten Messung."
+    },
+    {
+      "id": "M-202-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S4",
+        "S5",
+        "Korrekturwert",
+        "warmlaufen",
+        "Einrichter"
+      ],
+      "facts_missing": [
+        "Bohrung zu klein"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 51.5,
+      "answer": "Fehlercode M-202 bedeutet Kratzer (K). Die betroffenen Stationen sind L0 S4 und L0 S5. Typische Ursachen sind Neues Werkzeug ohne Korrektur eingesetzt und Temperatur der Maschine. Die erste Maßnahme ist Korrekturwert prüfen, Maschine warmlaufen lassen. Wenn zwei Messungen hintereinander außerhalb liegen, wird der Einrichter holen."
+    },
+    {
+      "id": "M-202-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S4",
+        "S5",
+        "Korrekturwert",
+        "warmlaufen",
+        "Einrichter"
+      ],
+      "facts_missing": [
+        "Bohrung zu klein"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 38.9,
+      "answer": "Fehlerbezeichnung: M-202\n\nStationen: L0 S4, L0 S5\n\nTypische Ursachen: Neues Werkzeug ohne Korrektur eingesetzt, Temperatur der Maschine\n\nErste Maßnahme: Korrekturwert prüfen, Maschine warmlaufen lassen\n\nEskalation: Wenn zwei Messungen hintereinander außerhalb liegen, Einrichter holen"
+    },
+    {
+      "id": "M-203-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S29",
+        "S33",
+        "Anschlag",
+        "Rohteilcharge",
+        "Wareneingangsprüfung"
+      ],
+      "facts_missing": [
+        "Länge zu kurz"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 37.1,
+      "answer": "Fehlercode M-203 bedeutet Kratzer auf L2 S29 und L2 S33. Typische Ursachen sind Anschlag verstellt und Rohteil außerhalb der Toleranz. Erste Maßnahme ist Anschlag kontrollieren und Rohteilcharge notieren. Eskalation erfolgt bei Verdacht auf Rohteilfehler Wareneingangsprüfung informieren."
+    },
+    {
+      "id": "M-203-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S29",
+        "S33",
+        "Anschlag",
+        "Rohteilcharge",
+        "Wareneingangsprüfung"
+      ],
+      "facts_missing": [
+        "Länge zu kurz"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 34.5,
+      "answer": "Bei M-203:\n\n- Bezeichnung: Kratzer\n- Stationen: L3 S29, L3 S33\n- Typische Ursachen: Anschlag verstellt, Rohteil außerhalb der Toleranz\n- Erste Maßnahme: Anschlag kontrollieren, Rohteilcharge notieren\n- Eskalation: Bei Verdacht auf Rohteilfehler Wareneingangsprüfung informieren"
+    },
+    {
+      "id": "M-204-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S32",
+        "S33",
+        "Schleifscheibe",
+        "Einstellmeister",
+        "Qualitätssicherung"
+      ],
+      "facts_missing": [
+        "Durchmesser"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 29.3,
+      "answer": "Fehlercode M-204 bedeutet Kratzer auf dem Durchmesserspiegel. Die betroffenen Stationen sind L3 S32 und L3 S33. Typische Ursachen sind Verschleiß an der Schleifscheibe und Messmittel nicht kalibriert. Die erste Maßnahme ist die Prüfung des Messmittels mit Einstellmeister und erneutes Messen. Die Eskalation ist, wenn der Fehler in Station S32 auftreten sollte, sofort an die Qualitätssicherung melden."
+    },
+    {
+      "id": "M-204-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S32",
+        "S33",
+        "Schleifscheibe",
+        "Einstellmeister",
+        "Qualitätssicherung"
+      ],
+      "facts_missing": [
+        "Durchmesser"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 26.6,
+      "answer": "Bei M-204 muss ich die Stationen L3 S32 und L3 S33 überprüfen. Die typischen Ursachen sind Verschleiß an der Schleifscheibe und Messmittel nicht kalibriert. Die erste Maßnahme ist, den Messmittel mit Einstellmeister prüfen und dann den Teil erneut messen. Die Eskalation ist, wenn der Fehler nicht behoben wird, sofort an die Qualitätssicherung melden."
+    },
+    {
+      "id": "M-205-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S26",
+        "Spannkraft",
+        "Abkühlzeit",
+        "Prozessingenieur"
+      ],
+      "facts_missing": [
+        "Flansch"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 24.7,
+      "answer": "Fehlercode M-205 bedeutet Kratzer auf der Station S26. Typische Ursachen sind zu hohe Spannkraft und Wärmeverzug nach dem Schweißen. Die erste Maßnahme ist die Prüfung der Spannkraft und die Einhaltung der Abkühlzeit. Bei mehr als 3 Teilen pro Schicht wird die Prozessingenieur informiert."
+    },
+    {
+      "id": "M-205-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Flansch",
+        "S26",
+        "Spannkraft",
+        "Abkühlzeit",
+        "Prozessingenieur"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [
+        "S24"
+      ],
+      "seconds": 23.0,
+      "answer": "Für Fehler M-205, die Bezeichnung lautet \"Flansch verzogen\", die Stationen sind L2 S26 und L1 S24. Die typische Ursache ist \"Zu hohe Spannkraft, Wärmeverzug nach dem Schweißen\". Die erste Maßnahme ist \"Spannkraft prüfen, Abkühlzeit einhalten\". Bei mehr als 3 Teilen pro Schicht wird Prozessingenieur informiert."
+    },
+    {
+      "id": "M-206-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Gewinde",
+        "S27",
+        "S28",
+        "Gewindebohrer",
+        "Lehre",
+        "sperren"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 24.7,
+      "answer": "Fehlercode M-206 bedeutet Kratzer auf der Station S27 und S28. Typische Ursachen sind: Gewindebohrer verschlissen, Kühlschmierstoff fehlt. Erste Maßnahme: Gewinde mit Lehre prüfen, Werkzeug und Kühlschmierstoff kontrollieren. Eskalation: Teile mit Gewindefehler nicht nacharbeiten, sondern sperren."
+    },
+    {
+      "id": "M-206-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Gewinde",
+        "S27",
+        "S28",
+        "Gewindebohrer",
+        "Lehre",
+        "sperren"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 21.4,
+      "answer": "Bei M-206:\n\nBezeichnung: Gewindefehlerhaft\nStationen: L2 S27, L2 S28\nTypische Ursachen: Gewindebohrer verschlissen, Kühlschmierstoff fehlt\nErste Maßnahme: Gewinde mit Lehre prüfen, Werkzeug und Kühlschmierstoff kontrollieren\nEskalation: Teile mit Gewindefehler nicht nacharbeiten, sondern sperren"
+    },
+    {
+      "id": "U-301-a",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "O-Ring",
+        "S24",
+        "Montagefett",
+        "Fettauftrag",
+        "Montageanweisung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 20.8,
+      "answer": "Fehlercode U-301 bedeutet Kratzer auf Station S24. Typische Ursachen sind: O-Ring verdreht eingelegt, Montagefett fehlt. Erste Maßnahme: Sitz des O-Rings sichtprüfen, Fettauftrag kontrollieren. Eskalation: Bei Wiederholung Montageanweisung mit der Schicht durchgehen."
+    },
+    {
+      "id": "U-301-b",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "O-Ring",
+        "S24",
+        "Montagefett",
+        "Fettauftrag",
+        "Montageanweisung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 23.6,
+      "answer": "Bei U-301:\n\n- Bezeichnung: O-Ring\n- Stationen: L1 S24\n- Typische Ursachen: O-Ring verdreht eingelegt, Montagefett fehlt\n- Erste Maßnahme: Sitz des O-Rings sichtprüfen, Fettauftrag kontrollieren\n- Eskalation: Bei Wiederholung Montageanweisung mit der Schicht durchgehen"
+    },
+    {
+      "id": "station-other",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "Transportband",
+        "S29",
+        "S30",
+        "Fremdkörper",
+        "Instandhaltung"
+      ],
+      "facts_missing": [
+        "reinigen"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 25.0,
+      "answer": "Fehlercode K-104 bedeutet Kratzer nach dem Transportband. Die Stationen sind L3 S29 und L3 S30. Typische Ursachen sind Fremdkörper auf dem Band und verschlissene Bandauflage. Die erste Maßnahme ist die Reinigung des Bandes und die Prüfung der Auflage. Wenn der Fehler nach der Reinigung nicht gelöst ist, wird die Instandhaltung gerufen."
+    },
+    {
+      "id": "station-missing",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "S26",
+        "Spannkraft",
+        "Abkühlzeit",
+        "Prozessingenieur"
+      ],
+      "facts_missing": [
+        "Flansch"
+      ],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 20.0,
+      "answer": "Fehlercode M-205 bedeutet Kratzer auf der Station S26. Typische Ursachen sind zu hohe Spannkraft und Wärmeverzug nach dem Schweißen. Die erste Maßnahme ist die Prüfung der Spannkraft und die Einhaltung der Abkühlzeit. Bei mehr als 3 Teilen pro Schicht wird die Prozessingenieur informiert."
+    },
+    {
+      "id": "station-right",
+      "status_ok": true,
+      "hints_ok": true,
+      "top_source_ok": true,
+      "facts_found": [
+        "O-Ring",
+        "S24",
+        "Montagefett",
+        "Fettauftrag",
+        "Montageanweisung"
+      ],
+      "facts_missing": [],
+      "foreign_codes": [],
+      "foreign_stations": [],
+      "seconds": 19.3,
+      "answer": "Für U-301 bei Station 24:\nBezeichnung: O-Ring\nStationen: S24\nTypische Ursachen: O-Ring verdreht eingelegt, Montagefett fehlt\nErste Maßnahme: Sitz des O-Rings sichtprüfen, Fettauftrag kontrollieren\nEskalation: Bei Wiederholung Montageanweisung mit der Schicht durchgehen"
+    },
+    {
+      "id": "unknown-U-303",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.1,
+      "answer": "Den Code U-303 gibt es im Fehlerkatalog nicht. Bitte prüf den Code noch einmal. Wenn er stimmt, gib den Fehler bitte direkt an die Qualitätssicherung."
+    },
+    {
+      "id": "unknown-S-101",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.0,
+      "answer": "Den Code S-101 gibt es im Fehlerkatalog nicht. Bitte prüf den Code noch einmal. Wenn er stimmt, gib den Fehler bitte direkt an die Qualitätssicherung."
+    },
+    {
+      "id": "unknown-M-207",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.0,
+      "answer": "Den Code M-207 gibt es im Fehlerkatalog nicht. Bitte prüf den Code noch einmal. Wenn er stimmt, gib den Fehler bitte direkt an die Qualitätssicherung."
+    },
+    {
+      "id": "no-code-1",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.0,
+      "answer": "Das sieht nicht nach einem Fehlercode aus. Die Codes im Katalog haben die Form K-101, M-204 oder U-301."
+    },
+    {
+      "id": "no-code-2",
+      "status_ok": true,
+      "hints_ok": true,
+      "seconds": 0.0,
+      "answer": "Das sieht nicht nach einem Fehlercode aus. Die Codes im Katalog haben die Form K-101, M-204 oder U-301."
+    }
+  ]
+}
