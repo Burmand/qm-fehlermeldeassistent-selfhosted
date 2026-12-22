@@ -43,6 +43,7 @@ The whole way through the browser was tested as well. The microphone of the page
 ### Problems found
 
 - The first real recording failed with "The file could not be read as audio". faster-whisper 1.2.1 calls `av.open` with an argument that PyAV 19 removed. PyAV is now pinned to 18.1.1, and a test decodes a real WAV file so CI notices such a conflict. The other tests did not catch it, because they use a fake model.
+- On 22.12.2026 the four spoken reports were also recorded through the browser, with Chrome playing the files as its microphone. Sent directly as files all four were right (table above). Through the browser two of four had an error: "Station 32" became "Station 2 und 30" (7 of 7 tries), and "Kratzer" became "Katzer", so the type of defect stayed empty. The station rule rejected the wrong station, and the page asks for the missing type. The cause is not found yet. It may be the audio processing of the browser or the compression of the recording.
 
 ## Logs and metrics
 

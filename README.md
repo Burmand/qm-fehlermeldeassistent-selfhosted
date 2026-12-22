@@ -4,6 +4,20 @@ A self-hosted version of my [QM-Fehlermeldeassistent](https://github.com/Burmand
 
 **Status 12/2026:** runs on a laptop without a GPU, with an evaluation of the answers, logs and metrics. The guide for a Linux server is written but not yet tried on a real server. The roadmap below lists what is still missing.
 
+## What it looks like
+
+The report form shows the real stations of the plant, with gaps for S42 and S46, which do not exist. The letters K, M, U and S come from the defect catalogue and show what was last reported at a station. On the right a worker can look up a defect code. The answer there comes from the local model, the yellow hint about the station is a fixed rule.
+
+<img src="docs/images/page.png" width="900" alt="The whole page with the station map, a spoken report before saving, the last reports and the answer about code M-204">
+
+**A misheard report.** Here Whisper heard "2 und 30" instead of "32". Station 2 is not on line 3, so no station is selected and the worker taps the right one.
+
+<img src="docs/images/misheard.png" width="700" alt="Form after a misheard station number, the station is marked as missing">
+
+**Monitoring.** Four of the seven panels of the Grafana dashboard during an evaluation run.
+
+<img src="docs/images/grafana.png" width="800" alt="Grafana dashboard with requests, response times, code questions and model times">
+
 ## Run it
 
 You need Docker with Compose and about 15 GB of free disk space for the images and the models.
@@ -54,13 +68,13 @@ flowchart LR
 4. The question is embedded and pgvector returns the three closest passages of the catalogue, only from this code's entry and the general part, and only if they are similar enough.
 5. If the code's own entry is not among them, the answer says that nothing was found instead of guessing.
 6. If the question names a station the code is not listed for, a fixed hint is added. This is a rule in the code, not something the model has to notice.
-7. The model writes the answer only from these passages. The page shows the passages with page number and similarity next to the answer.
+7. The model writes the answer only from these passages. The page shows the passages and their page numbers below the answer.
 
 ### Reporting a defect
 
-1. Line, station, type of defect, number of parts and a short description are entered in a form.
+1. The worker taps the station on a map of the plant, which also sets the line, and enters the type of defect, the number of parts and a short description.
 2. The backend checks that the station belongs to the line, with the same rules as the first version. Station 42 on line 3 is rejected with the list of valid stations.
-3. The page shows a summary and asks "Passt das so?". The report is saved in PostgreSQL only after "Ja, speichern". The worker gets the first 8 characters of the ID as a reference number.
+3. The page shows a summary. The report is saved in PostgreSQL only after "Speichern". The worker gets the first 8 characters of the ID as a reference number.
 
 ### Voice input
 
@@ -77,6 +91,7 @@ Browsers only allow the microphone on https or on localhost.
 | Method | Path | What it does |
 |---|---|---|
 | GET | /health | checks the database and shows which models are set |
+| GET | /plant | lines, stations and known codes for the web page |
 | POST | /explain | explains a defect code from the catalogue |
 | POST | /reports/check | checks a report and returns the summary, saves nothing |
 | POST | /reports | checks and saves a report |
@@ -138,7 +153,7 @@ starts Prometheus and Grafana with a ready dashboard at http://localhost:3000. T
 
 ## Tests
 
-The backend has 96 pytest tests for the code check, the station rules, the PDF passages, the report API, the explain API, voice input, the logs and the metrics. The explain and voice tests replace the models and the speech service with fakes, so no model is needed, but they do need the database. The speech service has 7 tests of its own with a fake model. One of them decodes a real WAV file, so a version conflict between faster-whisper and PyAV shows up in CI.
+The backend has 97 pytest tests for the code check, the station rules, the PDF passages, the report API, the explain API, voice input, the logs and the metrics. The explain and voice tests replace the models and the speech service with fakes, so no model is needed, but they do need the database. The speech service has 7 tests of its own with a fake model. One of them decodes a real WAV file, so a version conflict between faster-whisper and PyAV shows up in CI.
 
 ```
 docker compose up -d db
@@ -193,7 +208,7 @@ The defect catalogue in `backend/knowledge` is an invented example. The lines an
 | eval | evaluation cases, scoring, runner and the results per model |
 | monitoring | Prometheus config and the Grafana dashboard |
 | deploy | Caddy config and the backup script for a server |
-| docs | test protocol, runbook and deployment guide |
+| docs | test protocol, runbook, deployment guide and screenshots |
 | compose.yaml | all services |
 | compose.prod.yaml | changes for a server: HTTPS with Caddy, no open ports, restarts, log rotation |
 | .github/workflows | CI |
