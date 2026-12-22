@@ -29,6 +29,17 @@ def test_health() -> None:
     assert response.json()["status"] == "ok"
 
 
+# The page builds the station map and the code list from this
+def test_plant() -> None:
+    data = client.get("/plant").json()
+    stations = {line["line"]: line["stations"] for line in data["lines"]}
+
+    assert list(stations) == [0, 1, 2, 3]
+    assert sum(len(numbers) for numbers in stations.values()) == 50
+    assert 42 not in stations[3] and 46 not in stations[3]
+    assert len(data["codes"]) == 11
+
+
 # A valid report gets a summary and the station ID, nothing is saved yet
 def test_check_valid_report() -> None:
     before = count_reports()
@@ -38,6 +49,9 @@ def test_check_valid_report() -> None:
     assert response.json()["station_id"] == "L3_S32"
     assert "5 Teile" in response.json()["summary"]
     assert count_reports() == before
+
+    response = client.post("/reports/check", json={**VALID_REPORT, "quantity": 1})
+    assert "1 Teil." in response.json()["summary"]
 
 
 # S42 does not exist on line 3 (test 7 of the v1 protocol)

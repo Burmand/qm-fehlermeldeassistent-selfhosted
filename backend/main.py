@@ -24,10 +24,12 @@ from observability import (
     setup_logging,
 )
 from parse_report import parse_report
-from rules import LINE_TEXT, station_id, station_on_line
+from rules import KNOWN_CODES, LINE_STATIONS, LINE_TEXT, station_id, station_on_line
 from schemas import (
     ExplainRequest,
     ExplainResponse,
+    PlantLine,
+    PlantResponse,
     ReportCheck,
     ReportCreate,
     ReportDraft,
@@ -89,6 +91,13 @@ def health(session: SessionDependency) -> dict[str, str]:
 
 
 # Metrics for Prometheus
+# Lines, stations and known codes, so the page can show them without its own copy of the rules
+@app.get("/plant")
+def plant() -> PlantResponse:
+    lines = [PlantLine(line=line, stations=stations) for line, stations in LINE_STATIONS.items()]
+    return PlantResponse(lines=lines, codes=list(KNOWN_CODES))
+
+
 @app.get("/metrics", include_in_schema=False)
 def metrics() -> Response:
     return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
@@ -178,13 +187,10 @@ def check_station(report: ReportCreate) -> None:
 @app.post("/reports/check")
 def check_report(report: ReportCreate) -> ReportCheck:
     check_station(report)
-    sid = station_id(report.line, report.station)
+    parts = "1 Teil" if report.quantity == 1 else f"{report.quantity} Teile"
     return ReportCheck(
-        station_id=sid,
-        summary=(
-            f"{report.defect_type} an Linie {report.line}, Station {report.station} ({sid}), "
-            f"{report.quantity} Teile. {report.description}"
-        ),
+        station_id=station_id(report.line, report.station),
+        summary=f"{report.defect_type} an Linie {report.line}, Station {report.station}, {parts}.",
     )
 
 

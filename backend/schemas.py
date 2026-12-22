@@ -17,6 +17,17 @@ class ReportCreate(BaseModel):
     description: str = Field(min_length=3, max_length=2000)
 
 
+# The lines of the plant with their stations, and the known defect codes
+class PlantLine(BaseModel):
+    line: int
+    stations: list[int]
+
+
+class PlantResponse(BaseModel):
+    lines: list[PlantLine]
+    codes: list[str]
+
+
 # Result of the check before the worker confirms
 class ReportCheck(BaseModel):
     station_id: str

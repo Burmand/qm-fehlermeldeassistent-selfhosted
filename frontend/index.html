@@ -3,68 +3,73 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>QM-Fehlermeldeassistent</title>
   </head>
   <body>
     <header>
       <h1>QM-Fehlermeldeassistent</h1>
-      <p id="status" class="muted">Verbinde mit der API ...</p>
+      <p id="offline" hidden>Server nicht erreichbar. Bitte Seite neu laden.</p>
     </header>
 
     <main>
-      <section>
-        <h2>Fehlercode erklären</h2>
-        <form id="explain-form">
-          <input id="question" placeholder="Was bedeutet Fehlercode M-204?" required maxlength="1000" />
-          <button type="submit">Fragen</button>
-          <button type="button" id="question-voice" class="secondary">Sprechen</button>
+      <section class="report">
+        <div class="heading">
+          <h2>Fehler melden</h2>
+          <button type="button" id="report-voice">Meldung einsprechen</button>
+        </div>
+        <div id="voice-result" class="result" aria-live="polite"></div>
+
+        <form id="report-form">
+          <fieldset id="board" data-field="station">
+            <legend>Station <small>Buchstabe: dort zuletzt gemeldet</small></legend>
+          </fieldset>
+
+          <div class="fields">
+            <fieldset class="types" data-field="defect_type">
+              <legend>Fehlerart</legend>
+              <label><input type="radio" name="defect_type" value="Kratzer" required /><span><i class="mark K">K</i>Kratzer</span></label>
+              <label><input type="radio" name="defect_type" value="Maßabweichung" /><span><i class="mark M">M</i>Maßabweichung</span></label>
+              <label><input type="radio" name="defect_type" value="Undichtigkeit" /><span><i class="mark U">U</i>Undichtigkeit</span></label>
+              <label><input type="radio" name="defect_type" value="Sonstiges" /><span><i class="mark S">S</i>Sonstiges</span></label>
+            </fieldset>
+
+            <div class="quantity" data-field="quantity">
+              <label for="quantity">Teile</label>
+              <div class="stepper">
+                <button type="button" id="less" aria-label="Ein Teil weniger">&minus;</button>
+                <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="1000" value="1" required />
+                <button type="button" id="more" aria-label="Ein Teil mehr">+</button>
+              </div>
+            </div>
+
+            <div class="description" data-field="description">
+              <label for="description">Beschreibung</label>
+              <textarea id="description" name="description" rows="2" minlength="3" maxlength="2000" required></textarea>
+              <button type="submit" id="check" class="main">Prüfen</button>
+              <div id="report-result" aria-live="polite"></div>
+            </div>
+          </div>
         </form>
-        <div id="explain-result"></div>
       </section>
 
-      <section>
-        <h2>Fehler melden</h2>
-        <p class="muted">
-          Eintippen oder einsprechen, zum Beispiel: "Auf Linie 3 an Station 32 sind 2 Teile undicht."
-          <button type="button" id="report-voice" class="secondary">Fehler einsprechen</button>
-        </p>
-        <div id="voice-result"></div>
-        <form id="report-form" class="grid">
-          <label>Linie
-            <select name="line" required>
-              <option value="">bitte wählen</option>
-              <option value="0">L0</option>
-              <option value="1">L1</option>
-              <option value="2">L2</option>
-              <option value="3">L3</option>
-            </select>
-          </label>
-          <label>Station
-            <input name="station" type="number" min="0" required />
-          </label>
-          <label>Fehlerart
-            <select name="defect_type" required>
-              <option value="">bitte wählen</option>
-              <option>Kratzer</option>
-              <option>Maßabweichung</option>
-              <option>Undichtigkeit</option>
-              <option>Sonstiges</option>
-            </select>
-          </label>
-          <label>Anzahl Teile
-            <input name="quantity" type="number" min="1" max="1000" value="1" required />
-          </label>
-          <label class="wide">Beschreibung
-            <textarea name="description" rows="2" minlength="3" maxlength="2000" required></textarea>
-          </label>
-          <button type="submit">Prüfen</button>
+      <section class="lookup">
+        <h2>Code nachschlagen</h2>
+        <div id="codes"></div>
+        <form id="explain-form">
+          <label for="question">Frage zu einem Code</label>
+          <textarea id="question" rows="2" spellcheck="false" required maxlength="1000" placeholder="M-204 an Station 32, was tun?"></textarea>
+          <button type="submit">Fragen</button>
+          <button type="button" id="question-voice">Frage einsprechen</button>
         </form>
-        <div id="report-result"></div>
+        <div id="explain-result" class="result" aria-live="polite"></div>
+      </section>
 
-        <h3>Gespeicherte Meldungen</h3>
+      <section class="saved">
+        <h2>Letzte Meldungen</h2>
         <table>
           <thead>
-            <tr><th>Zeit</th><th>Station</th><th>Fehlerart</th><th>Teile</th><th>Referenz</th></tr>
+            <tr><th>Zeit</th><th>Station</th><th>Fehler</th><th class="number">Teile</th><th>Beschreibung</th><th>Referenz</th></tr>
           </thead>
           <tbody id="reports"></tbody>
         </table>

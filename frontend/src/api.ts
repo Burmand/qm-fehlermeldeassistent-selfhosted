@@ -41,12 +41,9 @@ export type ReportDraft = {
   hints: string[];
 };
 
-export type Health = {
-  status: string;
-  llm_provider: string;
-  chat_model: string;
-  embed_model: string;
-  speech_model: string;
+export type Plant = {
+  lines: { line: number; stations: number[] }[];
+  codes: string[];
 };
 
 // Send a request and turn FastAPI errors into one readable message.
@@ -71,7 +68,7 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
   return data as T;
 }
 
-export const getHealth = () => request<Health>("/health");
+export const getPlant = () => request<Plant>("/plant");
 export const explain = (question: string) => request<ExplainResponse>("/explain", { question });
 export const checkReport = (report: ReportInput) =>
   request<{ station_id: string; summary: string }>("/reports/check", report);
