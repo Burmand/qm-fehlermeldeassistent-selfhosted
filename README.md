@@ -10,7 +10,7 @@ The report form shows the real stations of the plant, with gaps for S42 and S46,
 
 <img src="docs/images/page.png" width="900" alt="The whole page with the station map, a spoken report before saving, the last reports and the answer about code M-204">
 
-**A misheard report.** Here Whisper heard "2 und 30" instead of "32". Station 2 is not on line 3, so no station is selected and the worker taps the right one.
+**A misheard report.** In this test Whisper heard "2 und 30" instead of "32". Station 2 is not on line 3, so no station is selected and the worker taps the right one. The cause was the sound processing of the browser, which is switched off now (see the [test protocol](docs/test_protocol.md)).
 
 <img src="docs/images/misheard.png" width="700" alt="Form after a misheard station number, the station is marked as missing">
 
